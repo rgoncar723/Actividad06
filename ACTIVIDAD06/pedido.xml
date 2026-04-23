@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pedido xmlns="http://tienda.com/pedidos"
+        xmlns:cli="http://tienda.com/clientes"
+        xmlns:prod="http://tienda.com/productos"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://tienda.com/pedidos pedido.xsd"
+        codigo="PED-2024-001"
+        estado="pendiente">
+
+    <cli:cliente>
+        <cli:nombre>Alejandro García</cli:nombre>
+        <cli:email>alejandro.garcia@email.com</cli:email>
+        <cli:edad>28</cli:edad>
+        <cli:telefono>600123456</cli:telefono>
+    </cli:cliente>
+
+    <prod:productos>
+        <prod:producto tipo="hardware">
+            <prod:nombre>Tarjeta Gráfica RTX 4060</prod:nombre>
+            <prod:cantidad>1</prod:cantidad>
+            <prod:precio moneda="EUR">320.50</prod:precio>
+        </prod:producto>
+        <prod:producto tipo="periferico">
+            <prod:nombre>Ratón Gaming</prod:nombre>
+            <prod:cantidad>2</prod:cantidad>
+            <prod:precio moneda="EUR">45.00</prod:precio>
+        </prod:producto>
+    </prod:productos>
+
+    <observaciones>Por favor, entregar por la tarde a partir de las 17:00.</observaciones>
+    <total moneda="EUR">410.50</total>
+</pedido>

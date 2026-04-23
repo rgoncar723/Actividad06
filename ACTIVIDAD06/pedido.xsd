@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://tienda.com/pedidos"
+           xmlns="http://tienda.com/pedidos"
+           xmlns:cli="http://tienda.com/clientes"
+           xmlns:prod="http://tienda.com/productos"
+           elementFormDefault="qualified">
+
+    <xs:import namespace="http://tienda.com/clientes" schemaLocation="clientes.xsd"/>
+    <xs:import namespace="http://tienda.com/productos" schemaLocation="productos.xsd"/>
+
+    <xs:element name="pedido">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="cli:cliente"/>
+                <xs:element ref="prod:productos"/>
+                <xs:element name="observaciones" type="xs:string" minOccurs="0"/>
+                <xs:element name="total">
+                    <xs:complexType>
+                        <xs:simpleContent>
+                            <xs:extension base="xs:decimal">
+                                <xs:attribute name="moneda" use="required">
+                                    <xs:simpleType>
+                                        <xs:restriction base="xs:string">
+                                            <xs:enumeration value="EUR"/>
+                                            <xs:enumeration value="USD"/>
+                                        </xs:restriction>
+                                    </xs:simpleType>
+                                </xs:attribute>
+                            </xs:extension>
+                        </xs:simpleContent>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="codigo" type="xs:string" use="required"/>
+            <xs:attribute name="estado" use="required">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="pendiente"/>
+                        <xs:enumeration value="pagado"/>
+                        <xs:enumeration value="enviado"/>
+                        <xs:enumeration value="entregado"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
